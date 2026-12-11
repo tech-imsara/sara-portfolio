@@ -42,6 +42,11 @@ export function ScreenshotFrame({
   priority?: boolean;
 }) {
   const hasImage = publicImageExists(shot.src);
+  const width = shot.width ?? 1600;
+  const height = shot.height ?? 1000;
+  // 세로로 긴 캡처를 칸 폭에 꽉 채우면 높이가 화면을 넘어 세로로 잘려 보인다.
+  // 비율은 그대로 두고 높이만 화면에 맞춰 줄여 가운데에 놓는다.
+  const isPortrait = height > width;
 
   return (
     <figure className="overflow-hidden rounded-xl border border-line bg-surface">
@@ -50,11 +55,15 @@ export function ScreenshotFrame({
           <Image
             src={shot.src}
             alt={shot.alt}
-            width={shot.width ?? 1600}
-            height={shot.height ?? 1000}
+            width={width}
+            height={height}
             sizes="(min-width: 1024px) 960px, 100vw"
             priority={priority}
-            className="h-auto w-full"
+            className={
+              isPortrait
+                ? "mx-auto block h-auto w-auto max-h-[80vh] max-w-full"
+                : "h-auto w-full"
+            }
           />
         ) : (
           <div className="aspect-[16/10]">
