@@ -317,9 +317,31 @@ export const projects: Project[] = [
         width: 1256,
         height: 1822,
       },
+      {
+        src: "/images/syndicate-report/my-measure.png",
+        alt: "My Measure 도메인 프로파일 화면",
+        caption: "My Measure — 도메인 프로파일의 성·연령 구성과 경쟁 관계",
+        width: 1256,
+        height: 1047,
+      },
+      {
+        src: "/images/syndicate-report/lifestyle.png",
+        alt: "라이프스타일 분석 화면",
+        caption: "라이프스타일 — 성향 세그먼트로 추린 앱·매체 이용 리스트",
+        width: 1256,
+        height: 2150,
+      },
+      {
+        src: "/images/syndicate-report/media-planner.png",
+        alt: "미디어플래너 화면",
+        caption: "미디어플래너 — 타깃 조건을 걸어 추린 매체 리스트",
+        width: 1256,
+        height: 2246,
+      },
     ],
     links: [],
-    footnote: "고객사 데이터 보호를 위해 화면 수치는 블러 처리합니다.",
+    footnote:
+      "고객사 데이터 보호를 위해 이용자 수·도달률·체류시간 등 지표 수치는 블러 처리했습니다.",
   },
   {
     slug: "sara-portfolio",
