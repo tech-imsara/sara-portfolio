@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ScreenshotFrame } from "@/components/screenshot";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
   ArrowLeft,
@@ -257,6 +258,7 @@ export default async function ProjectPage({ params }: PageProps) {
           )}
         </nav>
       </main>
+      <SiteFooter />
     </>
   );
 }
