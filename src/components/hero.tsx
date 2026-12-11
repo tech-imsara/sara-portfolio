@@ -22,9 +22,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mt-4 text-base font-medium text-ink">
-          {profile.role} <span className="text-muted">· 15년</span>
-        </p>
+        <p className="mt-4 text-base font-medium text-ink">{profile.role}</p>
 
         <p className="mt-7 max-w-2xl text-[1.0625rem] leading-8 text-body">
           {profile.lead}

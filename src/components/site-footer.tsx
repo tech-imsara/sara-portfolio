@@ -74,7 +74,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {profile.name} ({profile.englishName})
+            © {new Date().getFullYear()} {profile.name} · {profile.englishName}
           </p>
           <p>
             이 사이트는 Next.js 16 · TypeScript · Tailwind CSS 4로 만들었습니다.
