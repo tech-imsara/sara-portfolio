@@ -379,7 +379,29 @@ export const projects: Project[] = [
         body: "목록과 상세 모두 정적이고 상태가 없다. 상호작용이 필요한 것은 테마 토글 하나뿐이라 클라이언트 경계를 그 한 곳으로 좁혔다.",
       },
     ],
-    shots: [],
+    shots: [
+      {
+        src: "/images/sara-portfolio/home.png",
+        alt: "포트폴리오 메인 히어로",
+        caption: "메인 — 경력·커밋 수·현재 스택 요약 (라이트 모드)",
+        width: 1920,
+        height: 945,
+      },
+      {
+        src: "/images/sara-portfolio/projects.png",
+        alt: "프로젝트 카탈로그 화면",
+        caption: "프로젝트 목록 — 대표 카드와 실무 프로젝트 그리드",
+        width: 1920,
+        height: 945,
+      },
+      {
+        src: "/images/sara-portfolio/dark-detail.png",
+        alt: "다크 모드 상세 페이지",
+        caption: "상세 페이지(다크 모드) — 핵심·설계 노트·이전/다음 이동",
+        width: 1920,
+        height: 945,
+      },
+    ],
     links: [
       {
         label: "GitHub",
