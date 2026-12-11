@@ -8,7 +8,7 @@
 | `stage-player/` | Stage Player (Expo HLS 앱) | `feed.png`, `detail.png`, `settings.png` |
 | `panel-platform/` | 패널 플랫폼 React·Node 개편 | `main.png`, `join.png`, `mileage.png` |
 | `media-dashboard/` | S사(社)·F사(社) 대시보드 | `summary.png`, `table.png`, `trend.png` |
-| `syndicate-report/` | 구독형 신디케이트 리포트 | `landing.png`, `dashboard.png` |
+| `syndicate-report/` | 구독형 신디케이트 리포트 | `landing.png`, `dashboard.png`, `my-measure.png`, `lifestyle.png`, `media-planner.png` |
 
 - 경로를 바꾸려면 `src/data/projects.ts`의 `shots[].src`도 함께 고칩니다.
 - 파일을 넣은 뒤 `npm run build`로 다시 빌드해야 반영됩니다.
