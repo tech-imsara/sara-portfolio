@@ -234,22 +234,28 @@ export const projects: Project[] = [
       {
         src: "/images/media-dashboard/summary.png",
         alt: "Summary 탭 버블 포지셔닝 맵",
-        caption: "Summary 탭 — 버블 포지셔닝 맵 (수치·매체명 블러)",
+        caption: "Summary 탭 — 버블 포지셔닝 맵",
+        width: 2954,
+        height: 1238,
       },
       {
         src: "/images/media-dashboard/table.png",
         alt: "기업지수 탭 다중 그룹 헤더 테이블",
         caption: "기업지수 탭 — 2단 그룹 헤더 테이블과 Chart/Excel 토글",
+        width: 2954,
+        height: 1238,
       },
       {
         src: "/images/media-dashboard/trend.png",
         alt: "온라인언론사지수 시계열 차트",
         caption: "온라인언론사지수 탭 — 기간 필터가 걸린 시계열",
+        width: 2954,
+        height: 1238,
       },
     ],
     links: [],
     footnote:
-      "S사(社)·F사(社)는 고객사 요청에 따라 익명화했고, 화면의 수치와 매체명은 블러 처리합니다.",
+      "S사(社)·F사(社)는 고객사 요청에 따라 익명화했고, 표의 지표 수치는 블러 처리했습니다. 매체명은 공개된 언론사명이라 그대로 두었습니다.",
   },
   {
     slug: "syndicate-report",
@@ -289,12 +295,16 @@ export const projects: Project[] = [
       {
         src: "/images/syndicate-report/landing.png",
         alt: "신디케이트 리포트 랜딩 화면",
-        caption: "랜딩 — 좌측 GNB로 리포트 8종을 오가는 첫 화면",
+        caption: "랜딩 — 좌측 GNB로 리포트를 오가는 첫 화면",
+        width: 1256,
+        height: 1668,
       },
       {
         src: "/images/syndicate-report/dashboard.png",
         alt: "신디케이트 분석 대시보드",
         caption: "분석 대시보드 — Scoreboard·Demo·Trend·Loyalty·Retention",
+        width: 1256,
+        height: 1822,
       },
     ],
     links: [],
