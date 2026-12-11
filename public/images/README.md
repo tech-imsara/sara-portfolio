@@ -6,7 +6,7 @@
 | 폴더 | 프로젝트 | 파일 |
 | --- | --- | --- |
 | `stage-player/` | Stage Player (Expo HLS 앱) | `feed.png`, `detail.png`, `settings.png` |
-| `panel-platform/` | 패널 플랫폼 React·Node 개편 | `main.png`, `join.png`, `mileage.png` |
+| `panel-platform/` | 패널 플랫폼 React·Node 개편 | `main.png`, `mypage.png`, `mileage.png` |
 | `media-dashboard/` | S사(社)·F사(社) 대시보드 | `summary.png`, `table.png`, `trend.png` |
 | `syndicate-report/` | 구독형 신디케이트 리포트 | `landing.png`, `dashboard.png`, `my-measure.png`, `lifestyle.png`, `media-planner.png` |
 
