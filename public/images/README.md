@@ -5,6 +5,7 @@
 
 | 폴더 | 프로젝트 | 파일 |
 | --- | --- | --- |
+| `webtoon-viewer/` | TOONPANE 웹툰 뷰어 (Next.js) | `catalog.png`, `viewer.png`, `charge.png` |
 | `stage-player/` | Stage Player (Expo HLS 앱) | `feed.png`, `detail.png`, `settings.png` |
 | `panel-platform/` | 패널 플랫폼 React·Node 개편 | `main.png`, `mypage.png`, `mileage.png` |
 | `media-dashboard/` | S사(社)·F사(社) 대시보드 | `summary.png`, `table.png`, `trend.png` |

@@ -80,6 +80,7 @@ public/
 
    | 프로젝트 | 넣을 위치 |
    | --- | --- |
+   | TOONPANE 웹툰 뷰어 | `public/images/webtoon-viewer/catalog.png` · `viewer.png` · `charge.png` |
    | Stage Player | `public/images/stage-player/feed.png` · `detail.png` · `settings.png` |
    | 패널 플랫폼 개편 | `public/images/panel-platform/main.png` · `join.png` · `mileage.png` |
    | S사·F사 대시보드 | `public/images/media-dashboard/summary.png` · `table.png` · `trend.png` |
