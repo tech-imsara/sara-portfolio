@@ -57,13 +57,108 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "webtoon-viewer",
+    title: "TOONPANE — 다국어 웹툰 뷰어 & 코인 결제 데모",
+    kicker: "미니 프로젝트 · Next.js App Router",
+    period: "2026.12",
+    role: "기획 · 설계 · 구현 · 테스트 단독",
+    kind: "mini",
+    featured: true,
+    summary:
+      "세로 스크롤 뷰어 → 코인 잠금 해제 → 충전(모의 PG)까지 웹툰 서비스의 흐름을 Next.js 16 App Router로 축소해 담았다. 작품 3편·12화·70여 컷의 패널 아트는 외부 이미지 없이 인라인 SVG로 직접 그렸고, ko·en·ja 로케일 라우팅과 Vitest 30개 테스트를 함께 넣었다.",
+    stack: [
+      "Next.js 16",
+      "TypeScript",
+      "TanStack Query v5",
+      "Zustand",
+      "Tailwind CSS v4",
+      "Vitest",
+    ],
+    highlights: [
+      {
+        label: "로케일 미들웨어 · 타입세이프 i18n",
+        body: "미들웨어가 NEXT_LOCALE 쿠키 → Accept-Language(q값 정렬) → ko 순으로 언어를 골라 접두사 없는 경로를 /ko·/en·/ja로 307 리다이렉트하고, 들어올 때마다 쿠키를 갱신한다. 사전은 ko를 기준 타입(Dictionary)으로 잡아 en·ja에서 키가 빠지거나 남으면 컴파일 단계에서 걸린다.",
+      },
+      {
+        label: "서버 상태 / 클라이언트 상태 분리",
+        body: "작품 목록·상세·패널·잠금 해제·충전은 TanStack Query의 useSuspenseQuery·mutation·쿼리 무효화로, 리더 설정·회차별 북마크·작품별 마지막 화·코인 잔액·열람권·영수증은 Zustand persist로 나눴다. 새로고침해도 이어보기 위치와 지갑이 그대로 남는다.",
+      },
+      {
+        label: "잠금 해제 · 충전 · 회복탄력성",
+        body: "잠긴 회차는 패널 없이 402(EPISODE_LOCKED)와 가격만 내려주고, 해제 요청을 받으면 서버가 가격표로 다시 검증한 뒤 차감·열람권 부여를 처리한다. 잔액이 모자라면 충전 모달로 이어져 영수증까지 한 흐름이다. useSuspenseQuery 실패는 ErrorBoundary가 잡아 resetQueries로 재시도하고, 네트워크 오류 시뮬레이션으로 그 화면을 직접 확인할 수 있게 두었다. 지갑·리더 스토어, i18n 헬퍼, 카탈로그 무결성은 Vitest 30개로 고정했다.",
+      },
+    ],
+    notes: [
+      {
+        title: "가격은 서버가 정한다",
+        body: "충전도 잠금 해제도 클라이언트는 금액을 보내지 않는다. 코인 패키지 가격표(src/lib/payments/packages.ts)와 회차 가격은 서버 상수이고, 해제 요청이 오면 서버가 cost를 다시 대조한 뒤 차감한다. 잠긴 회차의 패널은 응답에도 넣지 않고, 열람권이 있을 때만 x-unlocked-episodes 헤더로 내려준다.",
+      },
+      {
+        title: "데모 열람권의 한계",
+        body: "이 데모의 지갑과 열람권은 localStorage(Zustand persist)에 남는다. 실제 서비스라면 서버 원장, 영수증 검증, 계정 귀속이 필요하고, 이 프로젝트는 그 흐름을 클라이언트에서 축소해 재현한 것이다. 결제도 PG 없이 API가 영수증만 발급한다.",
+      },
+      {
+        title: "패널 아트를 SVG로 그린 이유",
+        body: "작품 3편·12화·70여 컷의 패널을 인라인 SVG(장면 12종, 캐릭터 5종 × 표정 6종)로 직접 그려 외부 이미지 의존을 없앴다. 어떤 폭에서도 선명하고, 말풍선·나레이션은 HTML로 올려 타이포그래피와 줄바꿈을 제어했다. 콘텐츠·작가·작품명은 모두 이 데모를 위해 새로 쓴 가상의 것이다.",
+      },
+      {
+        title: "검증한 것",
+        body: "타입·린트·테스트·빌드가 모두 통과하는 상태로 두었다.",
+        bullets: [
+          "npx tsc --noEmit — strict에서 에러 0",
+          "npm run lint — Next.js core-web-vitals 규칙에서 에러 0",
+          "npm test — Vitest 4개 파일 / 30개 통과 (지갑 6 · 리더 6 · i18n 10 · 카탈로그 8)",
+          "npm run build — App Router 8개 라우트 + API 5개 라우트",
+        ],
+      },
+    ],
+    shots: [
+      {
+        src: "/images/webtoon-viewer/catalog.png",
+        alt: "TOONPANE 작품 목록 화면",
+        caption: "작품 목록 — 이번 주 추천 히어로와 장르 필터, 헤더의 현재 코인",
+        width: 1920,
+        height: 945,
+      },
+      {
+        src: "/images/webtoon-viewer/viewer.png",
+        alt: "세로 스크롤 웹툰 뷰어",
+        caption:
+          "1화 뷰어 — 세로 스크롤 패널과 자동 숨김 HUD, 하단 진행률·이전/다음 화",
+        width: 1920,
+        height: 945,
+      },
+      {
+        src: "/images/webtoon-viewer/charge.png",
+        alt: "코인 충전 모달",
+        caption:
+          "코인 충전 — 10/30(+2)/100(+15) 패키지, 카드·카카오페이·네이버페이, 동의 체크 전에는 결제 버튼이 잠긴다",
+        width: 1920,
+        height: 945,
+      },
+    ],
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://next-webtoon-viewer-eight.vercel.app",
+        icon: "link",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/tech-imsara/next-webtoon-viewer",
+        icon: "github",
+      },
+    ],
+    footnote:
+      "데모이므로 실제 결제와 콘텐츠 제공은 일어나지 않으며, 작품·작가·작품명은 모두 가상입니다.",
+  },
+  {
     slug: "stage-player",
     title: "Stage Player — HLS 공연 스트리밍 앱",
     kicker: "미니 프로젝트 · Expo (React Native)",
     period: "2026.12",
     role: "기획 · 설계 · 구현 · 검증 단독",
     kind: "mini",
-    featured: true,
     summary:
       "공연 목록 → 상세 재생 → 언어 전환까지 한 줄기로 동작하는 모바일 앱. expo-video로 HLS(.m3u8)를 재생하고, 한·영·일 문구를 컴파일 단계에서 검증한다.",
     stack: [
